@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <style>
+        body {
+            display :flex;
+            height  :100vh;
+            justify-content : center;
+            margin-top  :0 ;
+            margin-bottom :0;
+            background-color: rgb(222,222,222);
+            align-items : center;
+
+        }
+ 
+        button{
+            background-color: rgb(25,135,84);
+            color :white;
+            border :none;
+            border-radius :10px;
+            padding : 20px 12px ;
+            
+        }
+        .b2 {
+            margin-left : 8px;
+            margin-right : 8px;
+  
+        }
+    </style>
+    <style>
+        .pass {
+            margin-top :10px;
+            margin-bottom :10px;
+        }
+        .hideBtn {
+            border-radius : 6px;
+            margin-left :10px;
+            margin-right :10px;
+            font-size :15px
+        }
+        .signupBtn {
+            margin-left  :10px;
+            background-color :rgb(0,123,255);
+            color : white;
+            border  :none;
+            padding : 12px 10px;
+            border-radius :5px;
+            font-size : 15px;
+        }
+        .loginBtn{
+            background-color :rgb(0,123,255);
+            color : white;
+            border  :none;
+            padding : 12px 10px;
+            border-radius :5px;
+            font-size : 15px;
+        }
+    </style>
+<title>React Basics</title>
+</head>
+<body>
+<div class="js-container"></div>
+<script src = "https://unpkg.com/supersimpledev/dayjs.js"></script>
+<script src="https://unpkg.com/supersimpledev/react.js"></script>
+<script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+<script src="https://unpkg.com/supersimpledev/babel.js"></script>
+<script type="text/babel">
+   /*function App () {
+     const [showPass,setShowPass] = React.useState(true);
+     function inputtype() {
+        return(
+            showPass?'text':'password'
+        );
+     }
+     function change() {
+        setShowPass(!showPass);
+     }
+     function txt() {
+        return(
+        showPass?'Hide':'Show'
+     );
+
+     }
+
+    return(
+    <>
+    <p>Hello! Welcome to my website</p>
+    <div>
+    <input
+    placeholder = 'Email'
+    />
+    </div>
+    <div className = 'pass'>
+    <input 
+    placeholder ='Password' 
+    type = {inputtype()}
+    
+    />
+    <button className = 'hideBtn'
+    onClick= {change}
+    >{txt()}</button>
+    </div>
+    <div >
+        <button className = 'loginBtn'>Login</button>
+        <button className = 'signupBtn'>SignUp</button>
+    </div>
+    </>
+   );
+   }     
+const container = document.querySelector('.js-container');
+ReactDOM.createRoot(container).render(<App />); 
+*/
+/* 4f 4g
+function App() {
+    const [currTime,setCurrTime] = React.useState(dayjs().format('HH:mm:ss'));
+    React.useEffect(()=> {
+        const timer = setInterval(() => {
+            console.log('run code');
+            setCurrTime(dayjs().format('HH:mm:ss'));}
+        ,1000);},[]);
+        return(
+            <p> current time: {currTime}</p>
+        )
+        
+
+    }
+const container = document.querySelector('.js-container');
+ReactDOM.createRoot(container).render(<App />); 
+
+*/
+
+//4h
+function Count() {
+        const [initCount,setInitCount] = React.useState(0);
+        const btnRef = React.useRef();
+
+        function action() {
+        setInitCount(initCount +1 )
+        
+        }
+        function reset() {
+            setInitCount(0);
+        }
+        function autoClick() {
+            setInterval(()=> {
+        const btnElem = btnRef.current;
+        if(btnElem) {
+            btnElem.click();
+        }},1000);
+        
+        }
+        return( 
+            <div className = 'btns'>
+            <button onClick = {action} 
+            ref = {btnRef}
+            >clicked {initCount} times</button>
+            <button  className = 'b2' onClick = {reset}>Reset </button>
+            <button onClick = {autoClick}> Auto Click</button>
+
+            </div>
+        );
+    }
+
+
+const container = document.querySelector('.js-container');
+ReactDOM.createRoot(container).render(<Count/>);
+
+</script>
+</body>
+
